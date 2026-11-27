@@ -643,17 +643,31 @@
       }
 
       if (quMode === "existing"){
+        // "Add to existing item" only ever touches the images column on an
+        // already-complete row — a real UPDATE, never an upsert. Using upsert
+        // here previously sent a bare {sku, images} payload that, whenever the
+        // dropdown's SKU didn't line up with an ON CONFLICT match, fell through
+        // to a plain INSERT and blew up on the NOT NULL brand/name columns.
+        // A targeted update can never hit that failure mode.
         const existing = inventoryCache.find(p => p.sku === sku);
         const replace = $("qu-replace").checked;
-        record.images = replace ? imagePaths : [...((existing && existing.images) || []), ...imagePaths];
+        const images = replace ? imagePaths : [...((existing && existing.images) || []), ...imagePaths];
+
+        const { error, data: updated } = await db.from("products").update({ images }).eq("sku", sku).select("sku");
+        if (error) throw error;
+        if (!updated || !updated.length){
+          throw new Error(`No listing found with SKU "${sku}" — nothing was updated.`);
+        }
+
+        statusEl.textContent = `Done — ${imagePaths.length} photo${imagePaths.length === 1 ? "" : "s"} live on ${sku}.`;
       } else {
         record.images = imagePaths;
+        const { error } = await db.from("products").upsert(record, { onConflict: "sku" });
+        if (error) throw error;
+
+        statusEl.textContent = `Done — ${imagePaths.length} photo${imagePaths.length === 1 ? "" : "s"} live on ${sku}.`;
       }
 
-      const { error } = await db.from("products").upsert(record, { onConflict: "sku" });
-      if (error) throw error;
-
-      statusEl.textContent = `Done — ${imagePaths.length} photo${imagePaths.length === 1 ? "" : "s"} live on ${sku}.`;
       quFiles = [];
       renderQuThumbs();
       if (quMode === "new"){
