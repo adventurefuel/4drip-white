@@ -11,73 +11,91 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
-  /* ---------- NAV: search + cart ---------- */
-  .nav-wrap{ display:flex; align-items:center; gap:14px; }
-  .nav-search{
-    flex:1; min-width:0; display:flex; align-items:center; gap:8px;
-    background:var(--bg-2); border:1px solid var(--border); border-radius:100px;
-    padding:9px 14px; max-width:360px; margin:0 6px;
+  /* ---------- NAV: logo row + search row + cart pill + hamburger ---------- */
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:2px; }
+  .nav-actions{ display:flex; align-items:center; gap:10px; flex:none; }
+  .nav-cart-pill{
+    display:flex; align-items:center; gap:8px; flex:none;
+    background:var(--yellow); color:var(--yellow-ink); border-radius:100px; padding:9px 14px 9px 16px;
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; font-weight:700;
+    transition:filter .12s ease;
   }
-  .nav-search svg{ width:15px; height:15px; color:var(--text-faint); flex:none; }
-  .nav-search input{
-    flex:1; min-width:0; border:none; background:transparent; outline:none;
-    font-family:"Archivo",sans-serif; font-size:13px; color:var(--text);
-  }
-  .nav-search input::placeholder{ color:var(--text-faint); }
-  .nav-cart{
-    position:relative; flex:none; width:36px; height:36px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    border:1px solid var(--border); color:var(--text);
-    transition:border-color .15s ease, background .15s ease;
-  }
-  .nav-cart:hover{ border-color:var(--text-faint); background:var(--bg-2); }
-  .nav-cart svg{ width:18px; height:18px; }
+  .nav-cart-pill:hover{ filter:brightness(0.96); }
   .nav-cart-badge{
-    position:absolute; top:-6px; right:-6px; min-width:17px; height:17px; padding:0 4px;
-    border-radius:100px; background:var(--yellow); color:var(--yellow-ink);
-    font-family:"JetBrains Mono",monospace; font-size:10px; font-weight:700;
-    display:flex; align-items:center; justify-content:center;
+    min-width:19px; height:19px; padding:0 5px; border-radius:100px;
+    background:var(--yellow-ink); color:var(--yellow);
+    font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;
   }
+  .nav-burger{
+    display:none; flex:none; width:38px; height:38px; border-radius:9px;
+    border:1px solid var(--border); background:var(--bg-1); color:var(--text);
+    align-items:center; justify-content:center;
+  }
+  .nav-burger svg{ width:19px; height:19px; }
+  .nav-search-row{
+    margin-top:12px; display:flex; align-items:center; gap:10px;
+    background:var(--yellow); border-radius:100px; padding:11px 16px;
+  }
+  .nav-search-row svg{ width:17px; height:17px; color:var(--yellow-ink); flex:none; }
+  .nav-search-row input{
+    flex:1; min-width:0; border:none; background:transparent; outline:none;
+    font-family:"Archivo",sans-serif; font-weight:600; font-size:13.5px; color:var(--yellow-ink);
+  }
+  .nav-search-row input::placeholder{ color:color-mix(in srgb, var(--yellow-ink) 65%, transparent); }
+
   @media (max-width:720px){
-    .nav-search{ max-width:none; padding:8px 12px; }
-    .nav-search input{ font-size:12.5px; }
-  }
-  @media (max-width:420px){
-    .nav-search{ padding:8px 10px; margin:0 4px; }
+    .nav-links{ display:none !important; }
+    .nav-burger{ display:flex; }
   }
 
-  /* ---------- CATEGORY BAR ---------- */
-  .cat-bar-wrap{
-    position:sticky; top:65px; z-index:40; background:var(--bg);
-    border-bottom:1px solid var(--border-soft);
+  /* ---------- NAV OVERLAY (mobile menu) ---------- */
+  .nav-overlay{
+    position:fixed; inset:0; z-index:95; background:var(--bg);
+    transform:translateX(100%); transition:transform .25s ease;
+    overflow-y:auto; display:flex; flex-direction:column;
   }
-  .cat-bar{ display:flex; align-items:center; gap:10px; padding:12px 0; }
-  .cat-pills{
-    flex:1; min-width:0; display:flex; gap:8px; overflow-x:auto; overflow-y:hidden;
-    -webkit-overflow-scrolling:touch; scrollbar-width:none; white-space:nowrap;
+  .nav-overlay.open{ transform:translateX(0); }
+  .nav-overlay-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 20px; border-bottom:1px solid var(--border-soft);
   }
-  .cat-pills::-webkit-scrollbar{ display:none; }
-  .cat-pill{
-    flex:none; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.05em; text-transform:uppercase;
-    padding:8px 13px; border:1px solid var(--border); border-radius:100px; color:var(--text-muted);
-    transition:all .15s ease;
+  .nav-overlay-links{ display:flex; flex-direction:column; padding:6px 20px; flex:1; }
+  .nav-overlay-links a{
+    padding:17px 0; border-bottom:1px solid var(--border-soft);
+    font-family:"Archivo",sans-serif; font-weight:700; font-size:16px; color:var(--text);
   }
-  .cat-pill:hover{ border-color:var(--text-faint); color:var(--text); }
-  .cat-pill.cat-pill-accent{ background:var(--yellow); color:var(--yellow-ink); border-color:var(--yellow); font-weight:700; }
-  .cat-divider{ flex:none; width:1px; height:20px; background:var(--border); }
-  .cat-main{ flex:none; display:flex; gap:6px; }
-  .cat-main-tab{
-    font-family:"Anton",sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:0.02em;
-    padding:8px 14px; border-radius:2px; border:1px solid var(--border); color:var(--text);
-    transition:all .15s ease;
+  .nav-overlay-links a.active{ color:var(--yellow-ink); }
+  .nav-overlay-shopall{
+    margin:14px 20px 24px; text-align:center;
+    border:2px solid var(--yellow); border-radius:10px; padding:16px;
+    font-family:"Anton",sans-serif; font-size:16px; text-transform:uppercase; color:var(--text);
   }
-  .cat-main-tab:hover{ border-color:var(--yellow); color:var(--yellow-ink); background:var(--yellow); }
-  @media (max-width:640px){
-    .cat-divider{ display:none; }
-    .cat-main-tab{ font-size:11.5px; padding:7px 10px; }
+  .nav-overlay-shopall span{ display:block; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--text-faint); text-transform:none; margin-top:4px; font-weight:400; letter-spacing:0; }
+
+  /* ---------- CATEGORY GRID (big buttons) ---------- */
+  .cat-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .cat-tile{
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px;
+    background:var(--yellow); color:var(--yellow-ink); border:2px solid var(--yellow-ink);
+    border-radius:12px; padding:24px 10px 20px;
+    box-shadow:5px 5px 0 var(--text); transition:transform .12s ease, box-shadow .12s ease;
   }
-  @media (max-width:420px){
-    .cat-main-tab{ font-size:10.5px; padding:6px 8px; }
+  .cat-tile:active{ transform:translate(3px,3px); box-shadow:2px 2px 0 var(--text); }
+  .cat-tile-icon{ width:32px; height:32px; }
+  .cat-tile-icon svg{ width:100%; height:100%; }
+  .cat-tile-title{ font-family:"Anton",sans-serif; font-size:15.5px; text-transform:uppercase; letter-spacing:0.01em; }
+  .cat-tile-sub{ font-family:"Archivo",sans-serif; font-weight:700; font-size:10.5px; opacity:0.72; }
+  .cat-tile-all{
+    grid-column:1/-1; background:transparent; color:var(--text); border:2px solid var(--yellow);
+    box-shadow:5px 5px 0 var(--yellow); flex-direction:row; justify-content:center; gap:12px; padding:18px 10px;
+  }
+  .cat-tile-all .cat-tile-icon{ color:var(--yellow); width:26px; height:26px; }
+  .cat-tile-all .cat-tile-sub{ opacity:1; color:var(--text-faint); }
+  @media (max-width:380px){
+    .cat-grid{ gap:10px; }
+    .cat-tile{ padding:18px 6px 16px; }
+    .cat-tile-title{ font-size:13.5px; }
+    .cat-tile-sub{ font-size:9.5px; }
   }
 
   .stage{
@@ -279,13 +297,8 @@
 <body data-page="index">
 
 <nav class="site-nav">
-  <div class="wrap nav-wrap">
+  <div class="wrap nav-row">
     <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt=""><span>4DRIP</span></a>
-
-    <form class="nav-search" id="nav-search-form" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="nav-search-input" placeholder="Search brand, item, size&hellip;" autocomplete="off" aria-label="Search the catalog">
-    </form>
 
     <div class="nav-links">
       <a href="index.html" class="active">Home</a>
@@ -294,35 +307,41 @@
       <a class="cta" href="https://wa.me/15865535504?text=Hi%2C%20I%27m%20interested%20in..." target="_blank" rel="noopener" onclick="trackClick('whatsapp_nav')">WhatsApp</a>
     </div>
 
-    <a class="nav-cart" id="nav-cart" href="shop.html#cart" aria-label="View cart" onclick="trackClick('nav_cart_open')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.5 2.5h2l2.6 13.4a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 6H6"/></svg>
-      <span class="nav-cart-badge" id="nav-cart-badge" hidden>0</span>
-    </a>
+    <div class="nav-actions">
+      <a class="nav-cart-pill" id="nav-cart-pill" href="shop.html#cart" aria-label="View cart" onclick="trackClick('nav_cart_open')">
+        Cart <span class="nav-cart-badge" id="nav-cart-badge">0</span>
+      </a>
+      <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <form class="nav-search-row" id="nav-search-form" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="nav-search-input" placeholder="Search brand, item, size&hellip;" autocomplete="off" aria-label="Search the catalog">
+    </form>
   </div>
 </nav>
 
-<div class="cat-bar-wrap">
-  <div class="wrap cat-bar">
-    <div class="cat-pills" id="cat-pills">
-      <a class="cat-pill" href="shop.html" onclick="trackClick('cat_pill', {cat:'New Arrivals'})">New Arrivals</a>
-      <a class="cat-pill" href="shop.html?cat=Women" onclick="trackClick('cat_pill', {cat:'Women'})">Women</a>
-      <a class="cat-pill" href="shop.html" onclick="trackClick('cat_pill', {cat:'Men'})">Men</a>
-      <a class="cat-pill" href="shop.html?cat=Coat" onclick="trackClick('cat_pill', {cat:'Coats'})">Coats</a>
-      <a class="cat-pill" href="shop.html?cat=Bag" onclick="trackClick('cat_pill', {cat:'Bags'})">Bags</a>
-      <a class="cat-pill" href="shop.html?cat=Shoes" onclick="trackClick('cat_pill', {cat:'Shoes'})">Shoes</a>
-      <a class="cat-pill" href="shop.html?cat=Sweats" onclick="trackClick('cat_pill', {cat:'Sweats'})">Sweats</a>
-      <a class="cat-pill" href="shop.html?cat=Jeans" onclick="trackClick('cat_pill', {cat:'Jeans'})">Jeans</a>
-      <a class="cat-pill" href="shop.html?q=shirt" onclick="trackClick('cat_pill', {cat:'Shirts'})">Shirts</a>
-      <a class="cat-pill" href="shop.html?cat=Accessories" onclick="trackClick('cat_pill', {cat:'Accessories'})">Accessories</a>
-      <a class="cat-pill cat-pill-accent" href="shop.html" onclick="trackClick('cat_pill', {cat:'Shop All'})">Shop All</a>
-    </div>
-    <div class="cat-divider"></div>
-    <div class="cat-main">
-      <a class="cat-main-tab" href="shop.html?cat=Women" onclick="trackClick('cat_main', {cat:'Women'})">Women</a>
-      <a class="cat-main-tab" href="shop.html" onclick="trackClick('cat_main', {cat:'Men'})">Men</a>
-      <a class="cat-main-tab" href="shop.html" onclick="trackClick('cat_main', {cat:'Kids'})">Kids</a>
-    </div>
+<div class="nav-overlay" id="nav-overlay">
+  <div class="nav-overlay-head">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt=""><span>4DRIP</span></a>
+    <button class="nav-burger" id="nav-burger-close" style="display:flex;" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
   </div>
+  <nav class="nav-overlay-links">
+    <a href="index.html" class="active" onclick="trackClick('overlay_home')">Home</a>
+    <a href="shop.html" onclick="trackClick('overlay_shop')">Shop</a>
+    <a href="how-it-works.html" onclick="trackClick('overlay_how')">How it works</a>
+    <a href="https://wa.me/15865535504?text=Hi%2C%20I%27m%20interested%20in..." target="_blank" rel="noopener" onclick="trackClick('overlay_whatsapp')">WhatsApp</a>
+  </nav>
+  <a class="nav-overlay-shopall" href="shop.html" onclick="trackClick('overlay_shop_all')">
+    Shop All
+    <span id="overlay-count">Browse the full catalog</span>
+  </a>
 </div>
 
 <div class="stage">
@@ -349,6 +368,75 @@
       <div class="deals-empty">Loading this week's drops&hellip;</div>
     </div>
     <a class="deals-seeall" href="shop.html?cat=Gifts%20For%20Her" onclick="trackClick('deals_see_all')">See all Gifts For Her &rarr;</a>
+  </div>
+
+  <div class="section" id="cat-grid-section">
+    <div class="section-kicker">Shop by category</div>
+    <h2 class="section-title">Find Your <em>Fit</em></h2>
+    <div class="cat-grid">
+      <a class="cat-tile" href="shop.html" onclick="trackClick('cat_tile', {cat:'New Arrivals'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg></span>
+        <span class="cat-tile-title">New Arrivals</span>
+        <span class="cat-tile-sub">Fresh drops &middot; just in</span>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=Women" onclick="trackClick('cat_tile', {cat:'Women'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3c0 1.5 1 2.5 1 3.5L7 17h3l.5 5h3l.5-5h3l-3-8.5c0-1 1-2 1-3.5a3 3 0 0 0-3-3Z"/></svg></span>
+        <span class="cat-tile-title">Women</span>
+        <span class="cat-tile-sub">Bags, wallets &amp; more</span>
+      </a>
+      <a class="cat-tile" href="shop.html" onclick="trackClick('cat_tile', {cat:'Men'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3 4 6v4h3v11h10V10h3V6l-3.5-3h-3a2.5 2.5 0 0 1-5 0Z"/></svg></span>
+        <span class="cat-tile-title">Men</span>
+        <span class="cat-tile-sub">The core lineup</span>
+      </a>
+      <a class="cat-tile" href="shop.html" onclick="trackClick('cat_tile', {cat:'Kids'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 21v-4a6 6 0 0 1 12 0v4"/></svg></span>
+        <span class="cat-tile-title">Kids</span>
+        <span class="cat-tile-sub">Youth &amp; teen sizing</span>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=Coat" onclick="trackClick('cat_tile', {cat:'Coats'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 3 4 3-2 2-2-1v9H6v-9l-2 1-2-2 4-3Z"/><path d="M9 3a3 3 0 0 0 6 0"/></svg></span>
+        <span class="cat-tile-title">Coats</span>
+        <span class="cat-tile-sub">Seasonal outerwear</span>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=Bag" onclick="trackClick('cat_tile', {cat:'Bags'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+        <span class="cat-tile-title">Bags</span>
+        <span class="cat-tile-sub">Backpacks &amp; totes</span>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=Shoes" onclick="trackClick('cat_tile', {cat:'Shoes'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-3.5c0-1 .6-1.7 1.5-2l5-1.8c.7-.3 1.2-.8 1.5-1.5l.6-1.5a1.6 1.6 0 0 1 2.9-.2l1.2 2.3a4 4 0 0 0 2.6 2l2.2.6c1 .3 1.5 1 1.5 2V18Z"/><path d="M3 18h18"/></svg></span>
+        <span class="cat-tile-title">Shoes</span>
+        <span class="cat-tile-sub">Sneakers &amp; boots</span>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=Sweats" onclick="trackClick('cat_tile', {cat:'Sweats'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 5 6v3l2-1v11h10V8l2 1V6l-3-3h-2a2 2 0 0 1-4 0Z"/></svg></span>
+        <span class="cat-tile-title">Sweats</span>
+        <span class="cat-tile-sub">Hoodies &amp; sets</span>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=Jeans" onclick="trackClick('cat_tile', {cat:'Jeans'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10l1 7-1 13h-3l-1-9-1 9H8l-1-13Z"/><path d="M7 7h10"/></svg></span>
+        <span class="cat-tile-title">Jeans</span>
+        <span class="cat-tile-sub">Denim fits</span>
+      </a>
+      <a class="cat-tile" href="shop.html?q=shirt" onclick="trackClick('cat_tile', {cat:'Shirts'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 3 7l2.5 2.5L7 8.5V21h10V8.5l1.5 1L21 7l-5-4a2.5 2.5 0 0 1-5 0Z"/></svg></span>
+        <span class="cat-tile-title">Shirts</span>
+        <span class="cat-tile-sub">Tees &amp; button-ups</span>
+      </a>
+      <a class="cat-tile" href="shop.html?cat=Accessories" onclick="trackClick('cat_tile', {cat:'Accessories'})">
+        <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="13.5" r="3.5"/><circle cx="17.5" cy="13.5" r="3.5"/><path d="M10 13.5h4"/><path d="M3.5 11 6 6h12l2.5 5"/></svg></span>
+        <span class="cat-tile-title">Accessories</span>
+        <span class="cat-tile-sub">Hats, glasses &amp; more</span>
+      </a>
+    </div>
+    <a class="cat-tile cat-tile-all" href="shop.html" id="cat-tile-all" onclick="trackClick('cat_tile', {cat:'Shop All'})">
+      <span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>
+      <span>
+        <span class="cat-tile-title" style="display:block;">Shop All</span>
+        <span class="cat-tile-sub" id="cat-tile-all-count">Browse everything</span>
+      </span>
+    </a>
   </div>
 
   <div class="actions">
@@ -469,6 +557,36 @@
       }, 80);
     }
   }
+
+  // ---------- Mobile hamburger menu ----------
+  function openNavMenu(){
+    document.getElementById("nav-overlay").classList.add("open");
+    document.getElementById("nav-burger").setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+  function closeNavMenu(){
+    document.getElementById("nav-overlay").classList.remove("open");
+    document.getElementById("nav-burger").setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("nav-burger").addEventListener("click", openNavMenu);
+  document.getElementById("nav-burger-close").addEventListener("click", closeNavMenu);
+  document.querySelectorAll(".nav-overlay-links a, .nav-overlay-shopall").forEach(function(el){
+    el.addEventListener("click", closeNavMenu);
+  });
+
+  // ---------- Live catalog count for the "Shop All" tile + menu ----------
+  (async function loadCatalogCount(){
+    try {
+      var res = await db.from("products").select("*", { count: "exact", head: true });
+      if (res.error || res.count == null) return;
+      var label = res.count + (res.count === 1 ? " product" : " products");
+      var tileEl = document.getElementById("cat-tile-all-count");
+      var overlayEl = document.getElementById("overlay-count");
+      if (tileEl) tileEl.textContent = label;
+      if (overlayEl) overlayEl.textContent = label;
+    } catch(err){ /* leave the static fallback copy in place */ }
+  })();
 
   // ---------- Header search: deep-links into shop.html ----------
   document.getElementById("nav-search-form").addEventListener("submit", function(e){
