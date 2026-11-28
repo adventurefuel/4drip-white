@@ -11,11 +11,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
+  /* ---------- Dark theme override (this page only — shop.html stays on the light tokens) ---------- */
+  :root{
+    --bg:#0D0C0B; --bg-1:#17150F; --bg-2:#211E16;
+    --border:#332D22; --border-soft:#262019;
+    --text:#F5F1E8; --text-muted:#B8AE9C; --text-faint:#776F5E;
+    --yellow:#D9A91C; --yellow-ink:#241D04;
+    --orange:#FFBD59; --teal:#2DBFC9; --green:#3FB95F;
+  }
+  .site-nav{ background:rgba(13,12,11,0.92) !important; }
+  body{ background:var(--bg); color:var(--text); }
+
   /* ---------- NAV: logo row + search row + cart pill + hamburger ---------- */
+  .nav-brand img{ height:42px; width:auto; }
   .nav-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:2px; }
   .nav-actions{ display:flex; align-items:center; gap:10px; flex:none; }
   .nav-cart-pill{
-    display:flex; align-items:center; gap:8px; flex:none;
+    display:flex; align-items:center; gap:8px; flex:none; text-decoration:none;
     background:var(--yellow); color:var(--yellow-ink); border-radius:100px; padding:9px 14px 9px 16px;
     font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; font-weight:700;
     transition:filter .12s ease;
@@ -43,9 +55,24 @@
   }
   .nav-search-row input::placeholder{ color:color-mix(in srgb, var(--yellow-ink) 65%, transparent); }
 
+  .nav-search-desktop{
+    display:none; align-items:center; gap:8px; flex:1; max-width:380px; margin:0 20px;
+    background:var(--yellow); border-radius:100px; padding:9px 16px;
+  }
+  .nav-search-desktop svg{ width:15px; height:15px; color:var(--yellow-ink); flex:none; }
+  .nav-search-desktop input{
+    flex:1; min-width:0; border:none; background:transparent; outline:none;
+    font-family:"Archivo",sans-serif; font-weight:600; font-size:13px; color:var(--yellow-ink);
+  }
+  .nav-search-desktop input::placeholder{ color:color-mix(in srgb, var(--yellow-ink) 65%, transparent); }
+
   @media (max-width:720px){
     .nav-links{ display:none !important; }
     .nav-burger{ display:flex; }
+  }
+  @media (min-width:721px){
+    .nav-search-row{ display:none; }
+    .nav-search-desktop{ display:flex; }
   }
 
   /* ---------- NAV OVERLAY (mobile menu) ---------- */
@@ -61,12 +88,12 @@
   }
   .nav-overlay-links{ display:flex; flex-direction:column; padding:6px 20px; flex:1; }
   .nav-overlay-links a{
-    padding:17px 0; border-bottom:1px solid var(--border-soft);
+    padding:17px 0; border-bottom:1px solid var(--border-soft); text-decoration:none;
     font-family:"Archivo",sans-serif; font-weight:700; font-size:16px; color:var(--text);
   }
-  .nav-overlay-links a.active{ color:var(--yellow-ink); }
+  .nav-overlay-links a.active{ color:var(--yellow); }
   .nav-overlay-shopall{
-    margin:14px 20px 24px; text-align:center;
+    margin:14px 20px 24px; text-align:center; display:block; text-decoration:none;
     border:2px solid var(--yellow); border-radius:10px; padding:16px;
     font-family:"Anton",sans-serif; font-size:16px; text-transform:uppercase; color:var(--text);
   }
@@ -74,10 +101,12 @@
 
   /* ---------- CATEGORY GRID (big buttons) ---------- */
   .cat-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  @media (min-width:680px){ .cat-grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (min-width:980px){ .cat-grid{ grid-template-columns:repeat(4,1fr); } }
   .cat-tile{
     display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px;
     background:var(--yellow); color:var(--yellow-ink); border:2px solid var(--yellow-ink);
-    border-radius:12px; padding:24px 10px 20px;
+    border-radius:12px; padding:24px 10px 20px; text-decoration:none;
     box-shadow:5px 5px 0 var(--text); transition:transform .12s ease, box-shadow .12s ease;
   }
   .cat-tile:active{ transform:translate(3px,3px); box-shadow:2px 2px 0 var(--text); }
@@ -86,11 +115,11 @@
   .cat-tile-title{ font-family:"Anton",sans-serif; font-size:15.5px; text-transform:uppercase; letter-spacing:0.01em; }
   .cat-tile-sub{ font-family:"Archivo",sans-serif; font-weight:700; font-size:10.5px; opacity:0.72; }
   .cat-tile-all{
-    grid-column:1/-1; background:transparent; color:var(--text); border:2px solid var(--yellow);
-    box-shadow:5px 5px 0 var(--yellow); flex-direction:row; justify-content:center; gap:12px; padding:18px 10px;
+    grid-column:1/-1; margin-top:16px; background:transparent; color:var(--text); border:2px solid var(--yellow);
+    box-shadow:5px 5px 0 var(--yellow); flex-direction:row; justify-content:center; align-items:center; gap:14px; padding:20px 16px;
   }
-  .cat-tile-all .cat-tile-icon{ color:var(--yellow); width:26px; height:26px; }
-  .cat-tile-all .cat-tile-sub{ opacity:1; color:var(--text-faint); }
+  .cat-tile-all .cat-tile-icon{ color:var(--yellow); width:26px; height:26px; flex:none; }
+  .cat-tile-all .cat-tile-sub{ opacity:1; color:var(--text-faint); display:block; margin-top:3px; }
   @media (max-width:380px){
     .cat-grid{ gap:10px; }
     .cat-tile{ padding:18px 6px 16px; }
@@ -105,19 +134,21 @@
     position:relative;
     overflow:hidden;
   }
+  @media (min-width:680px){ .stage{ max-width:720px; } }
+  @media (min-width:980px){ .stage{ max-width:1040px; } }
   .glow{
     position:absolute; top:-140px; left:50%; transform:translateX(-50%);
     width:520px; height:420px;
-    background:radial-gradient(closest-side, rgba(255,222,89,0.16), transparent 72%);
+    background:radial-gradient(closest-side, rgba(217,169,28,0.18), transparent 72%);
     pointer-events:none; z-index:0;
   }
 
   /* ---------- HERO ---------- */
   .hero{ text-align:center; position:relative; z-index:1; }
-  .hero-logo-wrap{ width:118px; height:118px; margin:0 auto 14px; position:relative; }
+  .hero-logo-wrap{ width:clamp(130px,20vw,210px); height:clamp(130px,20vw,210px); margin:0 auto 14px; position:relative; }
   .hero-logo-wrap img{
     width:100%; opacity:0; transform:translateY(10px) scale(0.92);
-    filter:drop-shadow(0 18px 26px rgba(0,0,0,0.5));
+    filter:drop-shadow(0 18px 26px rgba(0,0,0,0.6));
     animation: dripIn 0.9s cubic-bezier(.2,.9,.25,1) 0.05s forwards;
   }
   @keyframes dripIn{
@@ -145,28 +176,16 @@
   }
   @keyframes upIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
 
-  /* ---------- HOLIDAY / GIFTS FOR HER BANNER ---------- */
-  .holiday-banner{
-    display:flex; flex-direction:column; gap:14px; margin-top:34px; position:relative; z-index:1;
-    background:linear-gradient(165deg, var(--bg-1), var(--bg-2)); border:1px solid var(--border);
-    border-radius:4px; padding:22px 20px; transition:border-color .18s ease, transform .18s ease;
-  }
-  .holiday-banner:active{ transform:scale(0.99); }
-  .holiday-banner:hover{ border-color:var(--yellow); }
-  .holiday-kicker{ font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); }
-  .holiday-title{ font-family:"Anton",sans-serif; font-size:24px; text-transform:uppercase; line-height:1.1; }
-  .holiday-title em{ font-style:normal; color:var(--yellow); }
-  .holiday-sub{ font-size:13.5px; color:var(--text-muted); max-width:40ch; }
-  .holiday-cta{
-    align-self:flex-start; font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; font-weight:700;
-    background:var(--yellow); color:var(--yellow-ink); padding:11px 16px; border-radius:2px;
-  }
+  /* ---------- GIFTS FOR HER (holiday emphasis + real inventory grid) ---------- */
+  .holiday-kicker{ font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:4px; }
+  .holiday-sub{ font-size:13.5px; color:var(--text-muted); max-width:48ch; margin:-10px 0 18px; }
 
   /* ---------- ACTION CARDS ---------- */
   .actions{
     margin-top:30px; display:flex; flex-direction:column; gap:12px;
-    position:relative; z-index:1;
+    position:relative; z-index:1; max-width:640px; margin-left:auto; margin-right:auto;
   }
+  @media (min-width:680px){ .actions{ flex-direction:row; margin-top:30px; } .action{ flex:1; } }
   .action{
     opacity:0; animation: upIn 0.6s ease forwards;
     border:1px solid var(--border);
@@ -177,14 +196,14 @@
   }
   .actions .action:nth-child(1){ animation-delay:0.86s; }
   .actions .action:nth-child(2){ animation-delay:0.96s; }
-  .actions .action:nth-child(3){ animation-delay:1.06s; }
   .action.open{
     border-color: color-mix(in srgb, var(--accent, var(--yellow)) 55%, var(--border));
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent, var(--yellow)) 30%, transparent), 0 16px 30px -18px rgba(0,0,0,0.7);
   }
   .action-head{
     width:100%; display:flex; align-items:center; gap:14px;
-    padding:17px 16px;
+    padding:17px 16px; background:none; border:none; margin:0;
+    font:inherit; color:inherit; text-align:left; cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
   .action-head:active{ transform:scale(0.985); }
@@ -219,7 +238,7 @@
   .a-panel-inner{ overflow:hidden; }
   .a-links{ padding:0 16px 16px; display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--border-soft); margin-top:2px; padding-top:14px; }
   .a-btn{
-    display:flex; align-items:center; justify-content:center; gap:8px;
+    display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
     font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:0.05em; text-transform:uppercase;
     padding:13px 14px; border-radius:2px;
     transition: transform .12s ease, filter .12s ease;
@@ -242,6 +261,7 @@
 
   /* ---------- DROP DEALS ---------- */
   .deals-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  @media (min-width:680px){ .deals-grid{ grid-template-columns:repeat(4,1fr); } }
   .deal-card{
     background:var(--bg-1); border:1px solid var(--border); border-radius:3px; overflow:hidden;
     display:flex; flex-direction:column;
@@ -250,20 +270,20 @@
   .deal-img img{ width:100%; height:100%; object-fit:cover; }
   .deal-img .noimg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--text-faint); font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; }
   .deal-add{
-    position:absolute; top:8px; right:8px; width:28px; height:28px; border-radius:50%; z-index:2;
-    background:rgba(255,255,255,0.9); border:1.5px solid var(--border); color:var(--text);
-    display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:14px; font-weight:700;
-    transition:all .15s ease;
+    position:absolute; top:8px; right:8px; width:32px; height:32px; border-radius:50%; z-index:2;
+    background:var(--yellow); border:2px solid var(--yellow-ink); color:var(--yellow-ink);
+    display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:17px; font-weight:700;
+    box-shadow:2px 2px 0 rgba(0,0,0,0.35); transition:all .15s ease;
   }
-  .deal-add:hover{ border-color:var(--yellow); }
-  .deal-add.active{ background:var(--yellow); border-color:var(--yellow); color:var(--yellow-ink); }
+  .deal-add:hover{ filter:brightness(1.08); }
+  .deal-add.active{ background:var(--text); border-color:var(--yellow); color:var(--yellow); }
   .deal-body{ padding:10px 11px 12px; display:flex; flex-direction:column; gap:3px; }
   .deal-brand{ font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-faint); }
   .deal-name{ font-family:"Archivo",sans-serif; font-weight:700; font-size:12.5px; line-height:1.25; }
-  .deal-link{ display:block; }
+  .deal-link{ display:block; text-decoration:none; color:inherit; }
   .deals-seeall{
     display:inline-block; margin-top:16px; font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; font-weight:600;
-    color:var(--teal);
+    color:var(--teal); text-decoration:none;
   }
   .deals-empty{ font-size:13px; color:var(--text-faint); padding:20px 0; }
 
@@ -285,7 +305,7 @@
 
   /* ---------- ASK CARD ---------- */
   .ask-card{
-    margin-top:36px; position:relative; z-index:1;
+    margin:36px auto 0; max-width:640px; position:relative; z-index:1;
     background:var(--bg-1); border:1px solid var(--border); border-radius:3px; padding:22px 20px;
   }
   .ask-eyebrow{ font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); margin-bottom:10px; }
@@ -299,6 +319,11 @@
 <nav class="site-nav">
   <div class="wrap nav-row">
     <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt=""><span>4DRIP</span></a>
+
+    <form class="nav-search-desktop" id="nav-search-form-desktop" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="nav-search-input-desktop" placeholder="Search brand, item, size&hellip;" autocomplete="off" aria-label="Search the catalog">
+    </form>
 
     <div class="nav-links">
       <a href="index.html" class="active">Home</a>
@@ -354,18 +379,12 @@
     <p>Pick one &mdash; shop the line, message us direct, or follow for what drops next.</p>
   </div>
 
-  <a class="holiday-banner" href="shop.html?cat=Gifts%20For%20Her" onclick="trackClick('holiday_banner')">
-    <div class="holiday-kicker">Holiday Season &middot; Limited Picks</div>
-    <div class="holiday-title">Gifts For <em>Her</em></div>
-    <div class="holiday-sub">Clutches, bags, and wallets she'll actually want &mdash; DM to lock one in before it's gone.</div>
-    <span class="holiday-cta">Shop Gifts For Her &rarr;</span>
-  </a>
-
   <div class="section" id="deals-section">
-    <div class="section-kicker">Drop Deals</div>
-    <h2 class="section-title">This Week's <em>Picks</em></h2>
+    <div class="holiday-kicker">Holiday Season &middot; Limited Picks</div>
+    <h2 class="section-title">Gifts For <em>Her</em></h2>
+    <p class="holiday-sub">Clutches, bags, and wallets she'll actually want &mdash; DM to lock one in before it's gone.</p>
     <div class="deals-grid" id="deals-grid">
-      <div class="deals-empty">Loading this week's drops&hellip;</div>
+      <div class="deals-empty">Loading&hellip;</div>
     </div>
     <a class="deals-seeall" href="shop.html?cat=Gifts%20For%20Her" onclick="trackClick('deals_see_all')">See all Gifts For Her &rarr;</a>
   </div>
@@ -440,25 +459,9 @@
   </div>
 
   <div class="actions">
-    <div class="action" id="act-shop" style="--accent:var(--yellow);">
-      <button class="action-head" onclick="toggleAction('act-shop')">
-        <span class="a-num">01</span>
-        <span class="a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
-        <span class="a-body">
-          <span class="a-title">Shop 4drip</span>
-          <span class="a-sub">Browse the full catalog</span>
-        </span>
-        <span class="a-chev"></span>
-      </button>
-      <div class="a-panel"><div class="a-panel-inner"><div class="a-links">
-        <a class="a-btn primary" href="shop.html" onclick="trackClick('open_shop')">Open the shop</a>
-        <a class="a-btn secondary" href="#act-message" onclick="trackClick('ask_about_piece'); toggleAction('act-message'); return false;">Ask about a piece instead</a>
-      </div></div></div>
-    </div>
-
     <div class="action" id="act-message" style="--accent:var(--teal);">
       <button class="action-head" onclick="toggleAction('act-message')">
-        <span class="a-num">02</span>
+        <span class="a-num">01</span>
         <span class="a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></span>
         <span class="a-body">
           <span class="a-title">Message 4drip</span>
@@ -474,7 +477,7 @@
 
     <div class="action" id="act-follow" style="--accent:var(--orange);">
       <button class="action-head" onclick="toggleAction('act-follow')">
-        <span class="a-num">03</span>
+        <span class="a-num">02</span>
         <span class="a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><path d="M17.5 6.5h.01"/></svg></span>
         <span class="a-body">
           <span class="a-title">Follow @4drip313</span>
@@ -588,12 +591,18 @@
     } catch(err){ /* leave the static fallback copy in place */ }
   })();
 
-  // ---------- Header search: deep-links into shop.html ----------
-  document.getElementById("nav-search-form").addEventListener("submit", function(e){
-    e.preventDefault();
-    var term = document.getElementById("nav-search-input").value.trim();
+  // ---------- Header search: deep-links into shop.html (mobile row + desktop inline both wired the same way) ----------
+  function goSearch(term){
     try { trackClick('nav_search', { q: term }); } catch(err){}
     window.location.href = term ? ("shop.html?q=" + encodeURIComponent(term)) : "shop.html";
+  }
+  document.getElementById("nav-search-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    goSearch(document.getElementById("nav-search-input").value.trim());
+  });
+  document.getElementById("nav-search-form-desktop").addEventListener("submit", function(e){
+    e.preventDefault();
+    goSearch(document.getElementById("nav-search-input-desktop").value.trim());
   });
 
   // ---------- Cart badge (shared with shop.html via the same localStorage key) ----------
