@@ -320,34 +320,6 @@
   }
   .section-title em{ font-style:normal; color:var(--yellow); }
 
-  /* ---------- DROP DEALS ---------- */
-  .deals-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-  @media (min-width:680px){ .deals-grid{ grid-template-columns:repeat(4,1fr); } }
-  .deal-card{
-    background:var(--bg-1); border:1px solid var(--border); border-radius:3px; overflow:hidden;
-    display:flex; flex-direction:column;
-  }
-  .deal-img{ position:relative; aspect-ratio:1/1; background:var(--bg-2); }
-  .deal-img img{ width:100%; height:100%; object-fit:cover; }
-  .deal-img .noimg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--text-faint); font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; }
-  .deal-add{
-    position:absolute; top:8px; right:8px; width:32px; height:32px; border-radius:50%; z-index:2;
-    background:var(--yellow); border:2px solid var(--yellow-ink); color:var(--yellow-ink);
-    display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:17px; font-weight:700;
-    box-shadow:2px 2px 0 rgba(0,0,0,0.35); transition:all .15s ease;
-  }
-  .deal-add:hover{ filter:brightness(1.08); }
-  .deal-add.active{ background:var(--text); border-color:var(--yellow); color:var(--yellow); }
-  .deal-body{ padding:10px 11px 12px; display:flex; flex-direction:column; gap:3px; }
-  .deal-brand{ font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-faint); }
-  .deal-name{ font-family:"Archivo",sans-serif; font-weight:700; font-size:12.5px; line-height:1.25; }
-  .deal-link{ display:block; text-decoration:none; color:inherit; }
-  .deals-seeall{
-    display:inline-block; margin-top:16px; font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; font-weight:600;
-    color:var(--teal); text-decoration:none;
-  }
-  .deals-empty{ font-size:13px; color:var(--text-faint); padding:20px 0; }
-
   /* ---------- PROCESS: 3 boxes ---------- */
   .process-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
   .process-box{
@@ -459,9 +431,6 @@
         <span class="gifts-banner-cta">Shop it &rarr;</span>
       </div>
     </a>
-    <div class="deals-grid" id="deals-grid">
-      <div class="deals-empty">Loading&hellip;</div>
-    </div>
   </div>
 
   <div class="section" id="cat-grid-section">
@@ -710,71 +679,6 @@
   window.addEventListener("storage", function(e){ if (e.key === CART_KEY) updateCartBadge(); });
   updateCartBadge();
 
-  // ---------- Drop Deals: real Gifts For Her inventory, quick-add to the shared cart ----------
-  (async function loadDeals(){
-    var grid = document.getElementById("deals-grid");
-    try {
-      var res = await db
-        .from("products")
-        .select("*")
-        .ilike("category", "%Gifts For Her%")
-        .not("category", "ilike", "%Outerwear%")
-        .order("created_at", { ascending: false })
-        .limit(8);
-      var data = res.data, error = res.error;
-      if (error) throw error;
-
-      var items = (data || []).filter(function(p){ return (p.stock ?? 0) > 0; }).slice(0, 4);
-      if (!items.length){
-        grid.innerHTML = '<div class="deals-empty">New drops are on the way &mdash; <a href="https://wa.me/15865535504?text=Hi%2C%20I%27m%20interested%20in..." target="_blank" rel="noopener" style="color:var(--teal);">DM us</a> for what\'s in stock now.</div>';
-        return;
-      }
-
-      function escapeHtml(s){
-        return String(s || "").replace(/[&<>"']/g, function(c){
-          return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
-        });
-      }
-
-      function renderGrid(){
-        var cartSet = readCart();
-        grid.innerHTML = items.map(function(p){
-          var img = (p.images && p.images[0]) ? productImageUrl(p.images[0]) : "";
-          var inCart = cartSet.has(p.sku);
-          return '' +
-            '<div class="deal-card" data-sku="' + escapeHtml(p.sku) + '">' +
-              '<div class="deal-img">' +
-                (img ? '<img src="' + img + '" alt="' + escapeHtml(p.brand + " " + p.name) + '" loading="lazy">' : '<div class="noimg">No photo yet</div>') +
-                '<button class="deal-add' + (inCart ? ' active' : '') + '" data-add-sku="' + escapeHtml(p.sku) + '" aria-label="' + (inCart ? "Remove from cart" : "Add to cart") + '">' + (inCart ? "&#10003;" : "+") + '</button>' +
-              '</div>' +
-              '<a class="deal-link" href="shop.html">' +
-                '<div class="deal-body">' +
-                  '<div class="deal-brand">' + escapeHtml(p.brand) + '</div>' +
-                  '<div class="deal-name">' + escapeHtml(p.name) + '</div>' +
-                '</div>' +
-              '</a>' +
-            '</div>';
-        }).join("");
-      }
-
-      renderGrid();
-
-      grid.addEventListener("click", function(e){
-        var btn = e.target.closest("[data-add-sku]");
-        if (!btn) return;
-        e.preventDefault();
-        var sku = btn.dataset.addSku;
-        var cartSet = readCart();
-        if (cartSet.has(sku)) cartSet.delete(sku); else cartSet.add(sku);
-        writeCart(cartSet);
-        updateCartBadge();
-        renderGrid();
-        try { trackClick('deal_quick_add', { sku: sku }); } catch(err){}
-      });
-    } catch(err){
-      grid.innerHTML = '<div class="deals-empty">Couldn\'t load this week\'s drops &mdash; <a href="shop.html" style="color:var(--teal);">browse the full shop</a> instead.</div>';
-    }
-  })();
 </script>
 </body>
 </html>
