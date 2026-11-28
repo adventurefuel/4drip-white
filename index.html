@@ -23,18 +23,24 @@
   body{ background:var(--bg); color:var(--text); }
 
   /* ---------- NAV: logo row + search row + hamburger ---------- */
-  .nav-brand{ display:flex; align-items:center; gap:10px; }
-  .nav-brand img{ height:64px; width:auto; filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45)); }
+  .nav-brand{ display:flex; align-items:center; gap:10px; flex:none; }
+  /* !important + object-fit guards against the shared stylesheet forcing a fixed w/h box
+     (that's what was stretching the logo into an oval on mobile) */
+  .nav-brand img{
+    height:64px !important; width:auto !important; max-width:none !important;
+    object-fit:contain !important; flex:none;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45));
+  }
   .nav-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .nav-actions{ display:flex; align-items:center; gap:10px; flex:none; }
   @media (min-width:721px){
-    .nav-brand img{ height:96px; }
+    .nav-brand img{ height:96px !important; }
   }
   /* Tighter, sentence-case nav labels instead of the shared stylesheet's all-caps treatment */
-  .nav-links{ display:flex; align-items:center; gap:22px; }
+  .nav-links{ display:flex; align-items:center; gap:18px; }
   .nav-links a{
     text-transform:none !important; letter-spacing:0 !important; font-weight:600 !important;
-    font-size:14px !important; color:var(--text-muted);
+    font-size:14px !important; color:var(--text-muted); white-space:nowrap;
   }
   .nav-links a.active{ color:var(--text); }
   .nav-links a.cta{
@@ -46,27 +52,22 @@
     align-items:center; justify-content:center;
   }
   .nav-burger svg{ width:19px; height:19px; }
-  .nav-search-row{
-    margin-top:8px; display:flex; align-items:center; gap:10px;
-    background:var(--yellow); border-radius:100px; padding:11px 16px;
+  /* Single responsive search bar living in nav-row at every breakpoint — on mobile it
+     shrinks between the logo and the hamburger instead of wrapping to its own line,
+     which is what kept mobile at three stacked rows instead of two. */
+  .nav-search{
+    display:flex; align-items:center; gap:8px; flex:1; min-width:0; max-width:380px; margin:0 10px;
+    background:var(--yellow); border-radius:100px; padding:9px 14px;
   }
-  .nav-search-row svg{ width:17px; height:17px; color:var(--yellow-ink); flex:none; }
-  .nav-search-row input{
-    flex:1; min-width:0; border:none; background:transparent; outline:none;
-    font-family:"Archivo",sans-serif; font-weight:600; font-size:13.5px; color:var(--yellow-ink);
-  }
-  .nav-search-row input::placeholder{ color:color-mix(in srgb, var(--yellow-ink) 65%, transparent); }
-
-  .nav-search-desktop{
-    display:none; align-items:center; gap:8px; flex:1; max-width:380px; margin:0 20px;
-    background:var(--yellow); border-radius:100px; padding:9px 16px;
-  }
-  .nav-search-desktop svg{ width:15px; height:15px; color:var(--yellow-ink); flex:none; }
-  .nav-search-desktop input{
+  .nav-search svg{ width:15px; height:15px; color:var(--yellow-ink); flex:none; }
+  .nav-search input{
     flex:1; min-width:0; border:none; background:transparent; outline:none;
     font-family:"Archivo",sans-serif; font-weight:600; font-size:13px; color:var(--yellow-ink);
   }
-  .nav-search-desktop input::placeholder{ color:color-mix(in srgb, var(--yellow-ink) 65%, transparent); }
+  .nav-search input::placeholder{ color:color-mix(in srgb, var(--yellow-ink) 65%, transparent); overflow:hidden; text-overflow:ellipsis; }
+  @media (min-width:721px){
+    .nav-search{ margin:0 20px; }
+  }
 
   /* ---------- Secondary pill bar: categories that don't get a big tile below ---------- */
   .nav-pill-row{
@@ -85,10 +86,6 @@
   @media (max-width:720px){
     .nav-links{ display:none !important; }
     .nav-burger{ display:flex; }
-  }
-  @media (min-width:721px){
-    .nav-search-row{ display:none; }
-    .nav-search-desktop{ display:flex; }
   }
 
   /* ---------- NAV OVERLAY (mobile menu) ---------- */
@@ -359,9 +356,9 @@
     <div class="nav-row">
       <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt=""><span>4DRIP</span></a>
 
-      <form class="nav-search-desktop" id="nav-search-form-desktop" role="search">
+      <form class="nav-search" id="nav-search-form" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="nav-search-input-desktop" placeholder="Search brand, item, size&hellip;" autocomplete="off" aria-label="Search the catalog">
+        <input type="text" id="nav-search-input" placeholder="Search brand, item, size&hellip;" autocomplete="off" aria-label="Search the catalog">
       </form>
 
       <div class="nav-links">
@@ -378,10 +375,6 @@
       </div>
     </div>
 
-    <form class="nav-search-row" id="nav-search-form" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="nav-search-input" placeholder="Search brand, item, size&hellip;" autocomplete="off" aria-label="Search the catalog">
-    </form>
     <div class="nav-pill-row">
       <a class="nav-pill" href="shop.html?cat=Gifts%20For%20Her" onclick="trackClick('nav_pill', {cat:'Gifts For Her'})">Gifts For Her</a>
       <a class="nav-pill" href="shop.html?cat=Outerwear" onclick="trackClick('nav_pill', {cat:'Outerwear'})">Outerwear</a>
@@ -654,7 +647,7 @@
     }
   })();
 
-  // ---------- Header search: deep-links into shop.html (mobile row + desktop inline both wired the same way) ----------
+  // ---------- Header search: deep-links into shop.html (single bar, every breakpoint) ----------
   function goSearch(term){
     try { trackClick('nav_search', { q: term }); } catch(err){}
     window.location.href = term ? ("shop.html?q=" + encodeURIComponent(term)) : "shop.html";
@@ -662,10 +655,6 @@
   document.getElementById("nav-search-form").addEventListener("submit", function(e){
     e.preventDefault();
     goSearch(document.getElementById("nav-search-input").value.trim());
-  });
-  document.getElementById("nav-search-form-desktop").addEventListener("submit", function(e){
-    e.preventDefault();
-    goSearch(document.getElementById("nav-search-input-desktop").value.trim());
   });
 
   // ---------- Cart badge (shared with shop.html via the same localStorage key) ----------
