@@ -11,6 +11,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
+  /* ---------- Dark theme override (matches index.html / shop.html) ---------- */
+  :root{
+    --bg:#0D0C0B; --bg-1:#17150F; --bg-2:#211E16;
+    --border:#332D22; --border-soft:#262019;
+    --text:#F5F1E8; --text-muted:#B8AE9C; --text-faint:#776F5E;
+    --yellow:#FFC61A; --yellow-ink:#201700;
+    --orange:#FFBD59; --teal:#2DBFC9; --green:#3FB95F;
+  }
+  .site-nav{ background:rgba(13,12,11,0.92) !important; }
+  body{ background:var(--bg); color:var(--text); }
+  .nav-brand{ display:flex; align-items:center; gap:10px; }
+  .nav-brand img{ height:64px; width:auto; filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45)); }
+  @media (min-width:721px){ .nav-brand img{ height:96px; } }
+
   .stage{ max-width:620px; margin:0 auto; padding:40px 20px 60px; position:relative; overflow:hidden; }
   .glow{
     position:absolute; top:-140px; left:50%; transform:translateX(-50%);
