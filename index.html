@@ -11,6 +11,75 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
+  /* ---------- NAV: search + cart ---------- */
+  .nav-wrap{ display:flex; align-items:center; gap:14px; }
+  .nav-search{
+    flex:1; min-width:0; display:flex; align-items:center; gap:8px;
+    background:var(--bg-2); border:1px solid var(--border); border-radius:100px;
+    padding:9px 14px; max-width:360px; margin:0 6px;
+  }
+  .nav-search svg{ width:15px; height:15px; color:var(--text-faint); flex:none; }
+  .nav-search input{
+    flex:1; min-width:0; border:none; background:transparent; outline:none;
+    font-family:"Archivo",sans-serif; font-size:13px; color:var(--text);
+  }
+  .nav-search input::placeholder{ color:var(--text-faint); }
+  .nav-cart{
+    position:relative; flex:none; width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--border); color:var(--text);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .nav-cart:hover{ border-color:var(--text-faint); background:var(--bg-2); }
+  .nav-cart svg{ width:18px; height:18px; }
+  .nav-cart-badge{
+    position:absolute; top:-6px; right:-6px; min-width:17px; height:17px; padding:0 4px;
+    border-radius:100px; background:var(--yellow); color:var(--yellow-ink);
+    font-family:"JetBrains Mono",monospace; font-size:10px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  @media (max-width:720px){
+    .nav-search{ max-width:none; padding:8px 12px; }
+    .nav-search input{ font-size:12.5px; }
+  }
+  @media (max-width:420px){
+    .nav-search{ padding:8px 10px; margin:0 4px; }
+  }
+
+  /* ---------- CATEGORY BAR ---------- */
+  .cat-bar-wrap{
+    position:sticky; top:65px; z-index:40; background:var(--bg);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .cat-bar{ display:flex; align-items:center; gap:10px; padding:12px 0; }
+  .cat-pills{
+    flex:1; min-width:0; display:flex; gap:8px; overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none; white-space:nowrap;
+  }
+  .cat-pills::-webkit-scrollbar{ display:none; }
+  .cat-pill{
+    flex:none; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.05em; text-transform:uppercase;
+    padding:8px 13px; border:1px solid var(--border); border-radius:100px; color:var(--text-muted);
+    transition:all .15s ease;
+  }
+  .cat-pill:hover{ border-color:var(--text-faint); color:var(--text); }
+  .cat-pill.cat-pill-accent{ background:var(--yellow); color:var(--yellow-ink); border-color:var(--yellow); font-weight:700; }
+  .cat-divider{ flex:none; width:1px; height:20px; background:var(--border); }
+  .cat-main{ flex:none; display:flex; gap:6px; }
+  .cat-main-tab{
+    font-family:"Anton",sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:0.02em;
+    padding:8px 14px; border-radius:2px; border:1px solid var(--border); color:var(--text);
+    transition:all .15s ease;
+  }
+  .cat-main-tab:hover{ border-color:var(--yellow); color:var(--yellow-ink); background:var(--yellow); }
+  @media (max-width:640px){
+    .cat-divider{ display:none; }
+    .cat-main-tab{ font-size:11.5px; padding:7px 10px; }
+  }
+  @media (max-width:420px){
+    .cat-main-tab{ font-size:10.5px; padding:6px 8px; }
+  }
+
   .stage{
     max-width:460px;
     margin:0 auto;
@@ -57,6 +126,23 @@
     opacity:0; animation: upIn 0.6s ease 0.72s forwards;
   }
   @keyframes upIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- HOLIDAY / GIFTS FOR HER BANNER ---------- */
+  .holiday-banner{
+    display:flex; flex-direction:column; gap:14px; margin-top:34px; position:relative; z-index:1;
+    background:linear-gradient(165deg, var(--bg-1), var(--bg-2)); border:1px solid var(--border);
+    border-radius:4px; padding:22px 20px; transition:border-color .18s ease, transform .18s ease;
+  }
+  .holiday-banner:active{ transform:scale(0.99); }
+  .holiday-banner:hover{ border-color:var(--yellow); }
+  .holiday-kicker{ font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); }
+  .holiday-title{ font-family:"Anton",sans-serif; font-size:24px; text-transform:uppercase; line-height:1.1; }
+  .holiday-title em{ font-style:normal; color:var(--yellow); }
+  .holiday-sub{ font-size:13.5px; color:var(--text-muted); max-width:40ch; }
+  .holiday-cta{
+    align-self:flex-start; font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; font-weight:700;
+    background:var(--yellow); color:var(--yellow-ink); padding:11px 16px; border-radius:2px;
+  }
 
   /* ---------- ACTION CARDS ---------- */
   .actions{
@@ -125,7 +211,7 @@
   .a-btn.primary:active{ filter:brightness(0.94); }
   .a-btn.secondary{ background:transparent; border:1px solid var(--border); color:var(--text-muted); }
 
-  /* ---------- ORDER STEPS ---------- */
+  /* ---------- SECTIONS ---------- */
   .section{ margin-top:44px; position:relative; z-index:1; }
   .section-kicker{
     font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
@@ -135,14 +221,49 @@
     font-family:"Anton",sans-serif; font-size:22px; text-transform:uppercase; margin:0 0 18px;
   }
   .section-title em{ font-style:normal; color:var(--yellow); }
-  .steps{ display:flex; flex-direction:column; }
-  .step{ display:flex; gap:14px; padding:16px 0; border-top:1px solid var(--border-soft); }
-  .step:last-child{ padding-bottom:0; }
-  .step-num{
-    font-family:"Anton",sans-serif; font-size:26px; color:var(--border); flex:none; width:34px; line-height:1;
+
+  /* ---------- DROP DEALS ---------- */
+  .deals-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .deal-card{
+    background:var(--bg-1); border:1px solid var(--border); border-radius:3px; overflow:hidden;
+    display:flex; flex-direction:column;
   }
-  .step-text{ font-size:14px; color:var(--text-muted); padding-top:2px; }
-  .step-text b{ color:var(--text); font-weight:600; }
+  .deal-img{ position:relative; aspect-ratio:1/1; background:var(--bg-2); }
+  .deal-img img{ width:100%; height:100%; object-fit:cover; }
+  .deal-img .noimg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--text-faint); font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; }
+  .deal-add{
+    position:absolute; top:8px; right:8px; width:28px; height:28px; border-radius:50%; z-index:2;
+    background:rgba(255,255,255,0.9); border:1.5px solid var(--border); color:var(--text);
+    display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:14px; font-weight:700;
+    transition:all .15s ease;
+  }
+  .deal-add:hover{ border-color:var(--yellow); }
+  .deal-add.active{ background:var(--yellow); border-color:var(--yellow); color:var(--yellow-ink); }
+  .deal-body{ padding:10px 11px 12px; display:flex; flex-direction:column; gap:3px; }
+  .deal-brand{ font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-faint); }
+  .deal-name{ font-family:"Archivo",sans-serif; font-weight:700; font-size:12.5px; line-height:1.25; }
+  .deal-link{ display:block; }
+  .deals-seeall{
+    display:inline-block; margin-top:16px; font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; font-weight:600;
+    color:var(--teal);
+  }
+  .deals-empty{ font-size:13px; color:var(--text-faint); padding:20px 0; }
+
+  /* ---------- PROCESS: 3 boxes ---------- */
+  .process-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .process-box{
+    background:var(--bg-1); border:1px solid var(--border); border-radius:3px; padding:14px 10px;
+    text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px;
+  }
+  .process-num{ font-family:"Anton",sans-serif; font-size:20px; color:var(--border); line-height:1; }
+  .process-title{ font-family:"Anton",sans-serif; font-size:12.5px; text-transform:uppercase; letter-spacing:0.01em; line-height:1.2; }
+  .process-text{ font-size:11px; color:var(--text-muted); line-height:1.35; }
+  @media (max-width:380px){
+    .process-grid{ gap:7px; }
+    .process-box{ padding:11px 7px; }
+    .process-title{ font-size:11px; }
+    .process-text{ font-size:10px; }
+  }
 
   /* ---------- ASK CARD ---------- */
   .ask-card{
@@ -158,16 +279,51 @@
 <body data-page="index">
 
 <nav class="site-nav">
-  <div class="wrap">
+  <div class="wrap nav-wrap">
     <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt=""><span>4DRIP</span></a>
+
+    <form class="nav-search" id="nav-search-form" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="nav-search-input" placeholder="Search brand, item, size&hellip;" autocomplete="off" aria-label="Search the catalog">
+    </form>
+
     <div class="nav-links">
       <a href="index.html" class="active">Home</a>
       <a href="shop.html">Shop</a>
       <a href="how-it-works.html">How it works</a>
       <a class="cta" href="https://wa.me/15865535504?text=Hi%2C%20I%27m%20interested%20in..." target="_blank" rel="noopener" onclick="trackClick('whatsapp_nav')">WhatsApp</a>
     </div>
+
+    <a class="nav-cart" id="nav-cart" href="shop.html#cart" aria-label="View cart" onclick="trackClick('nav_cart_open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.5 2.5h2l2.6 13.4a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 6H6"/></svg>
+      <span class="nav-cart-badge" id="nav-cart-badge" hidden>0</span>
+    </a>
   </div>
 </nav>
+
+<div class="cat-bar-wrap">
+  <div class="wrap cat-bar">
+    <div class="cat-pills" id="cat-pills">
+      <a class="cat-pill" href="shop.html" onclick="trackClick('cat_pill', {cat:'New Arrivals'})">New Arrivals</a>
+      <a class="cat-pill" href="shop.html?cat=Women" onclick="trackClick('cat_pill', {cat:'Women'})">Women</a>
+      <a class="cat-pill" href="shop.html" onclick="trackClick('cat_pill', {cat:'Men'})">Men</a>
+      <a class="cat-pill" href="shop.html?cat=Coat" onclick="trackClick('cat_pill', {cat:'Coats'})">Coats</a>
+      <a class="cat-pill" href="shop.html?cat=Bag" onclick="trackClick('cat_pill', {cat:'Bags'})">Bags</a>
+      <a class="cat-pill" href="shop.html?cat=Shoes" onclick="trackClick('cat_pill', {cat:'Shoes'})">Shoes</a>
+      <a class="cat-pill" href="shop.html?cat=Sweats" onclick="trackClick('cat_pill', {cat:'Sweats'})">Sweats</a>
+      <a class="cat-pill" href="shop.html?cat=Jeans" onclick="trackClick('cat_pill', {cat:'Jeans'})">Jeans</a>
+      <a class="cat-pill" href="shop.html?q=shirt" onclick="trackClick('cat_pill', {cat:'Shirts'})">Shirts</a>
+      <a class="cat-pill" href="shop.html?cat=Accessories" onclick="trackClick('cat_pill', {cat:'Accessories'})">Accessories</a>
+      <a class="cat-pill cat-pill-accent" href="shop.html" onclick="trackClick('cat_pill', {cat:'Shop All'})">Shop All</a>
+    </div>
+    <div class="cat-divider"></div>
+    <div class="cat-main">
+      <a class="cat-main-tab" href="shop.html?cat=Women" onclick="trackClick('cat_main', {cat:'Women'})">Women</a>
+      <a class="cat-main-tab" href="shop.html" onclick="trackClick('cat_main', {cat:'Men'})">Men</a>
+      <a class="cat-main-tab" href="shop.html" onclick="trackClick('cat_main', {cat:'Kids'})">Kids</a>
+    </div>
+  </div>
+</div>
 
 <div class="stage">
   <div class="glow"></div>
@@ -177,6 +333,22 @@
     <div class="hero-kicker">Metro Detroit &middot; Affordable Luxury</div>
     <h1>It&rsquo;s in you,<br><span>not on you.</span></h1>
     <p>Pick one &mdash; shop the line, message us direct, or follow for what drops next.</p>
+  </div>
+
+  <a class="holiday-banner" href="shop.html?cat=Gifts%20For%20Her" onclick="trackClick('holiday_banner')">
+    <div class="holiday-kicker">Holiday Season &middot; Limited Picks</div>
+    <div class="holiday-title">Gifts For <em>Her</em></div>
+    <div class="holiday-sub">Clutches, bags, and wallets she'll actually want &mdash; DM to lock one in before it's gone.</div>
+    <span class="holiday-cta">Shop Gifts For Her &rarr;</span>
+  </a>
+
+  <div class="section" id="deals-section">
+    <div class="section-kicker">Drop Deals</div>
+    <h2 class="section-title">This Week's <em>Picks</em></h2>
+    <div class="deals-grid" id="deals-grid">
+      <div class="deals-empty">Loading this week's drops&hellip;</div>
+    </div>
+    <a class="deals-seeall" href="shop.html?cat=Gifts%20For%20Her" onclick="trackClick('deals_see_all')">See all Gifts For Her &rarr;</a>
   </div>
 
   <div class="actions">
@@ -232,11 +404,22 @@
   <div class="section">
     <div class="section-kicker">The process</div>
     <h2 class="section-title">How to <em>order</em></h2>
-    <div class="steps">
-      <div class="step"><span class="step-num">01</span><span class="step-text"><b>Browse the shop or DM us</b> a photo of what you want &mdash; we'll quote you.</span></div>
-      <div class="step"><span class="step-num">02</span><span class="step-text"><b>Ready to order?</b> Send your address and we'll build an order sheet for you to confirm.</span></div>
-      <div class="step"><span class="step-num">03</span><span class="step-text"><b>Pay via CashApp or Venmo.</b></span></div>
-      <div class="step"><span class="step-num">04</span><span class="step-text"><b>Pics of your item within 2 days.</b> Tracking sent once it ships &mdash; 5&ndash;10 days to your door.</span></div>
+    <div class="process-grid">
+      <div class="process-box">
+        <div class="process-num">01</div>
+        <div class="process-title">Browse &amp; Ask</div>
+        <div class="process-text">Shop the catalog or DM a photo &mdash; we'll quote you fast.</div>
+      </div>
+      <div class="process-box">
+        <div class="process-num">02</div>
+        <div class="process-title">Confirm &amp; Pay</div>
+        <div class="process-text">Send your address, confirm the order sheet, pay via CashApp or Venmo.</div>
+      </div>
+      <div class="process-box">
+        <div class="process-num">03</div>
+        <div class="process-title">Track &amp; Receive</div>
+        <div class="process-text">Pics within 2 days. Tracking once it ships &mdash; 5&ndash;10 days to your door.</div>
+      </div>
     </div>
   </div>
 
@@ -268,6 +451,7 @@
 <script src="assets/supabase-client.js"></script>
 <script>
   try { trackPageview('index'); } catch(e){}
+
   function toggleAction(id){
     var target = document.getElementById(id);
     var wasOpen = target.classList.contains('open');
@@ -285,6 +469,105 @@
       }, 80);
     }
   }
+
+  // ---------- Header search: deep-links into shop.html ----------
+  document.getElementById("nav-search-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var term = document.getElementById("nav-search-input").value.trim();
+    try { trackClick('nav_search', { q: term }); } catch(err){}
+    window.location.href = term ? ("shop.html?q=" + encodeURIComponent(term)) : "shop.html";
+  });
+
+  // ---------- Cart badge (shared with shop.html via the same localStorage key) ----------
+  var CART_KEY = "4drip_cart_v1";
+
+  function readCart(){
+    try {
+      var raw = localStorage.getItem(CART_KEY);
+      return raw ? new Set(JSON.parse(raw)) : new Set();
+    } catch(e){ return new Set(); }
+  }
+  function writeCart(cartSet){
+    try { localStorage.setItem(CART_KEY, JSON.stringify(Array.from(cartSet))); } catch(e){}
+  }
+  function updateCartBadge(){
+    var cartSet = readCart();
+    var badge = document.getElementById("nav-cart-badge");
+    if (cartSet.size > 0){
+      badge.hidden = false;
+      badge.textContent = cartSet.size;
+    } else {
+      badge.hidden = true;
+    }
+    return cartSet;
+  }
+  window.addEventListener("storage", function(e){ if (e.key === CART_KEY) updateCartBadge(); });
+  updateCartBadge();
+
+  // ---------- Drop Deals: real Gifts For Her inventory, quick-add to the shared cart ----------
+  (async function loadDeals(){
+    var grid = document.getElementById("deals-grid");
+    try {
+      var res = await db
+        .from("products")
+        .select("*")
+        .ilike("category", "%Gifts For Her%")
+        .order("created_at", { ascending: false })
+        .limit(8);
+      var data = res.data, error = res.error;
+      if (error) throw error;
+
+      var items = (data || []).filter(function(p){ return (p.stock ?? 0) > 0; }).slice(0, 4);
+      if (!items.length){
+        grid.innerHTML = '<div class="deals-empty">New drops are on the way &mdash; <a href="https://wa.me/15865535504?text=Hi%2C%20I%27m%20interested%20in..." target="_blank" rel="noopener" style="color:var(--teal);">DM us</a> for what\'s in stock now.</div>';
+        return;
+      }
+
+      function escapeHtml(s){
+        return String(s || "").replace(/[&<>"']/g, function(c){
+          return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+        });
+      }
+
+      function renderGrid(){
+        var cartSet = readCart();
+        grid.innerHTML = items.map(function(p){
+          var img = (p.images && p.images[0]) ? productImageUrl(p.images[0]) : "";
+          var inCart = cartSet.has(p.sku);
+          return '' +
+            '<div class="deal-card" data-sku="' + escapeHtml(p.sku) + '">' +
+              '<div class="deal-img">' +
+                (img ? '<img src="' + img + '" alt="' + escapeHtml(p.brand + " " + p.name) + '" loading="lazy">' : '<div class="noimg">No photo yet</div>') +
+                '<button class="deal-add' + (inCart ? ' active' : '') + '" data-add-sku="' + escapeHtml(p.sku) + '" aria-label="' + (inCart ? "Remove from cart" : "Add to cart") + '">' + (inCart ? "&#10003;" : "+") + '</button>' +
+              '</div>' +
+              '<a class="deal-link" href="shop.html">' +
+                '<div class="deal-body">' +
+                  '<div class="deal-brand">' + escapeHtml(p.brand) + '</div>' +
+                  '<div class="deal-name">' + escapeHtml(p.name) + '</div>' +
+                '</div>' +
+              '</a>' +
+            '</div>';
+        }).join("");
+      }
+
+      renderGrid();
+
+      grid.addEventListener("click", function(e){
+        var btn = e.target.closest("[data-add-sku]");
+        if (!btn) return;
+        e.preventDefault();
+        var sku = btn.dataset.addSku;
+        var cartSet = readCart();
+        if (cartSet.has(sku)) cartSet.delete(sku); else cartSet.add(sku);
+        writeCart(cartSet);
+        updateCartBadge();
+        renderGrid();
+        try { trackClick('deal_quick_add', { sku: sku }); } catch(err){}
+      });
+    } catch(err){
+      grid.innerHTML = '<div class="deals-empty">Couldn\'t load this week\'s drops &mdash; <a href="shop.html" style="color:var(--teal);">browse the full shop</a> instead.</div>';
+    }
+  })();
 </script>
 </body>
 </html>

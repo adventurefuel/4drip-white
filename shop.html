@@ -297,6 +297,19 @@
   let activeCat = "All";
   let searchTerm = "";
 
+  // Optional deep-link support from index.html's category bar / header search box:
+  //   shop.html?cat=Women   -> pre-select a category pill
+  //   shop.html?q=keyword   -> pre-fill the search box
+  (function applyUrlParams(){
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get("cat");
+    const q = params.get("q");
+    if (cat) activeCat = cat;
+    if (q) searchTerm = q;
+    const searchEl = document.getElementById("search");
+    if (searchEl && searchTerm) searchEl.value = searchTerm;
+  })();
+
   // ---------- Cart (multi-select quote request) ----------
   const CART_KEY = "4drip_cart_v1";
   let cart = new Set();
