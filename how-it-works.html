@@ -25,6 +25,40 @@
   .nav-brand img{ height:64px; width:auto; filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45)); }
   @media (min-width:721px){ .nav-brand img{ height:96px; } }
 
+  /* ---------- Mobile hamburger menu (matches index.html) ---------- */
+  .nav-burger{
+    display:none; flex:none; width:38px; height:38px; border-radius:9px;
+    border:1px solid var(--border); background:var(--bg-1); color:var(--text);
+    align-items:center; justify-content:center;
+  }
+  .nav-burger svg{ width:19px; height:19px; }
+  @media (max-width:720px){
+    .nav-links{ display:none !important; }
+    .nav-burger{ display:flex; }
+  }
+  .nav-overlay{
+    position:fixed; inset:0; z-index:95; background:var(--bg);
+    transform:translateX(100%); transition:transform .25s ease;
+    overflow-y:auto; display:flex; flex-direction:column;
+  }
+  .nav-overlay.open{ transform:translateX(0); }
+  .nav-overlay-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 20px; border-bottom:1px solid var(--border-soft);
+  }
+  .nav-overlay-links{ display:flex; flex-direction:column; padding:6px 20px; flex:1; }
+  .nav-overlay-links a{
+    padding:17px 0; border-bottom:1px solid var(--border-soft); text-decoration:none;
+    font-family:"Archivo",sans-serif; font-weight:700; font-size:16px; color:var(--text);
+  }
+  .nav-overlay-links a.active{ color:var(--yellow); }
+  .nav-overlay-shopall{
+    margin:14px 20px 24px; text-align:center; display:block; text-decoration:none;
+    border:2px solid var(--yellow); border-radius:10px; padding:16px;
+    font-family:"Anton",sans-serif; font-size:16px; text-transform:uppercase; color:var(--text);
+  }
+  .nav-overlay-shopall span{ display:block; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--text-faint); text-transform:none; margin-top:4px; font-weight:400; letter-spacing:0; }
+
   .stage{ max-width:620px; margin:0 auto; padding:40px 20px 60px; position:relative; overflow:hidden; }
   .glow{
     position:absolute; top:-140px; left:50%; transform:translateX(-50%);
@@ -120,8 +154,30 @@
       <a href="how-it-works.html" class="active">How it works</a>
       <a class="cta" href="https://wa.me/15865535504?text=Hi%2C%20I%27m%20interested%20in..." target="_blank" rel="noopener" onclick="trackClick('whatsapp_nav')">WhatsApp</a>
     </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+    </button>
   </div>
 </nav>
+
+<div class="nav-overlay" id="nav-overlay">
+  <div class="nav-overlay-head">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt=""><span>4DRIP</span></a>
+    <button class="nav-burger" id="nav-burger-close" style="display:flex;" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <nav class="nav-overlay-links">
+    <a href="index.html" onclick="trackClick('overlay_home')">Home</a>
+    <a href="shop.html" onclick="trackClick('overlay_shop')">Shop</a>
+    <a href="how-it-works.html" class="active" onclick="trackClick('overlay_how')">How it works</a>
+    <a href="https://wa.me/15865535504?text=Hi%2C%20I%27m%20interested%20in..." target="_blank" rel="noopener" onclick="trackClick('overlay_whatsapp')">WhatsApp</a>
+  </nav>
+  <a class="nav-overlay-shopall" href="shop.html" onclick="trackClick('overlay_shop_all')">
+    Shop All
+    <span id="overlay-count">Browse the full catalog</span>
+  </a>
+</div>
 
 <div class="stage">
   <div class="glow"></div>
@@ -276,6 +332,23 @@
 <script src="assets/supabase-client.js"></script>
 <script>
   try { trackPageview('how-it-works'); } catch(e){}
+
+  // ---------- Mobile hamburger menu ----------
+  function openNavMenu(){
+    document.getElementById("nav-overlay").classList.add("open");
+    document.getElementById("nav-burger").setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+  function closeNavMenu(){
+    document.getElementById("nav-overlay").classList.remove("open");
+    document.getElementById("nav-burger").setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("nav-burger").addEventListener("click", openNavMenu);
+  document.getElementById("nav-burger-close").addEventListener("click", closeNavMenu);
+  document.querySelectorAll(".nav-overlay-links a, .nav-overlay-shopall").forEach(function(el){
+    el.addEventListener("click", closeNavMenu);
+  });
 </script>
 </body>
 </html>
