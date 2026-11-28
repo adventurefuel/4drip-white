@@ -19,11 +19,18 @@
     --yellow:#FFC61A; --yellow-ink:#201700;
     --orange:#FFBD59; --teal:#2DBFC9; --green:#3FB95F;
   }
-  .site-nav{ background:rgba(13,12,11,0.92) !important; }
+  .site-nav{ background:rgba(13,12,11,0.92) !important; padding:10px 0 !important; }
   body{ background:var(--bg); color:var(--text); }
   .nav-brand{ display:flex; align-items:center; gap:10px; }
   .nav-brand img{ height:64px; width:auto; filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45)); }
   @media (min-width:721px){ .nav-brand img{ height:96px; } }
+  .nav-links{ display:flex; align-items:center; gap:22px; }
+  .nav-links a{
+    text-transform:none !important; letter-spacing:0 !important; font-weight:600 !important;
+    font-size:14px !important; color:var(--text-muted);
+  }
+  .nav-links a.active{ color:var(--text); }
+  .nav-links a.cta{ background:var(--yellow); color:var(--yellow-ink) !important; padding:8px 16px; border-radius:100px; }
 
   /* ---------- Mobile hamburger menu (matches index.html) ---------- */
   .nav-burger{
