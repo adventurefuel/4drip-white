@@ -38,10 +38,17 @@
     object-fit:contain !important; flex:none;
     filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45));
   }
-  .nav-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .nav-actions{ display:flex; align-items:center; gap:10px; flex:none; }
+  /* Mobile-first: row 1 is logo + hamburger only; the search bar wraps to its own full-width
+     line below (row 2), matching the reference site's mobile pattern. On desktop the search
+     sits inline in row 1 instead, and the category pill row becomes row 2. */
+  .nav-row{ display:flex; align-items:center; flex-wrap:wrap; column-gap:12px; row-gap:10px; }
+  .nav-brand{ order:1; }
+  .nav-actions{ display:flex; align-items:center; gap:10px; flex:none; order:2; margin-left:auto; }
+  .nav-links{ order:3; }
   @media (min-width:721px){
     .nav-brand img{ height:96px !important; }
+    .nav-row{ flex-wrap:nowrap; }
+    .nav-actions{ order:4; margin-left:0; }
   }
   /* Tighter, sentence-case nav labels instead of the shared stylesheet's all-caps treatment */
   .nav-links{ display:flex; align-items:center; gap:18px; }
@@ -64,23 +71,28 @@
      shrinks between the logo and the hamburger instead of wrapping to its own line,
      which is what kept mobile at three stacked rows instead of two. */
   .nav-search{
-    display:flex; align-items:center; gap:8px; flex:1; min-width:0; max-width:380px; margin:0 10px;
-    background:var(--yellow); border-radius:100px; padding:9px 14px;
+    display:flex; align-items:center; gap:10px; order:5; flex:1 1 100%; min-width:0; max-width:none; margin:0;
+    background:var(--yellow); border-radius:100px; padding:11px 16px;
   }
-  .nav-search svg{ width:15px; height:15px; color:var(--yellow-ink); flex:none; }
+  .nav-search svg{ width:16px; height:16px; color:var(--yellow-ink); flex:none; }
   .nav-search input{
     flex:1; min-width:0; border:none; background:transparent; outline:none;
-    font-family:"Archivo",sans-serif; font-weight:600; font-size:13px; color:var(--yellow-ink);
+    font-family:"Archivo",sans-serif; font-weight:600; font-size:13.5px; color:var(--yellow-ink);
   }
   .nav-search input::placeholder{ color:color-mix(in srgb, var(--yellow-ink) 65%, transparent); overflow:hidden; text-overflow:ellipsis; }
   @media (min-width:721px){
-    .nav-search{ margin:0 20px; }
+    .nav-search{ order:2; flex:1 1 auto; max-width:380px; margin:0 20px; padding:9px 16px; }
   }
 
-  /* ---------- Secondary pill bar: categories that don't get a big tile below ---------- */
+  /* ---------- Secondary row: desktop-only category pill bar. On mobile the pill row is
+     hidden (those categories live in the hamburger overlay instead) and the search bar takes
+     row 2 full-width in its place, matching the reference site's mobile pattern. ---------- */
   .nav-pill-row{
-    margin-top:8px; display:flex; align-items:center; gap:8px;
+    display:none; margin-top:8px; align-items:center; gap:8px;
     overflow-x:auto; -ms-overflow-style:none; scrollbar-width:none; padding-bottom:2px;
+  }
+  @media (min-width:721px){
+    .nav-pill-row{ display:flex; }
   }
   .nav-pill-row::-webkit-scrollbar{ display:none; }
   .nav-pill{
@@ -107,12 +119,18 @@
     display:flex; align-items:center; justify-content:space-between;
     padding:18px 20px; border-bottom:1px solid var(--border-soft);
   }
-  .nav-overlay-links{ display:flex; flex-direction:column; padding:6px 20px; flex:1; }
+  .nav-overlay-links{ display:flex; flex-direction:column; padding:6px 20px; flex:none; }
   .nav-overlay-links a{
     padding:17px 0; border-bottom:1px solid var(--border-soft); text-decoration:none;
     font-family:"Archivo",sans-serif; font-weight:700; font-size:16px; color:var(--text);
   }
   .nav-overlay-links a.active{ color:var(--yellow); }
+  .nav-overlay-cats-label{
+    padding:12px 20px 2px; font-family:"Archivo",sans-serif; font-weight:700; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.06em; color:var(--text-faint);
+  }
+  .nav-overlay-cats{ flex:none; }
+  .nav-overlay-cats a{ font-size:14.5px; font-weight:600; color:var(--text-muted); padding:13px 0; }
   .nav-overlay-shopall{
     margin:14px 20px 24px; text-align:center; display:block; text-decoration:none;
     border:2px solid var(--yellow); border-radius:10px; padding:16px;
@@ -405,6 +423,13 @@
     <a href="shop.html" onclick="trackClick('overlay_shop')">Shop</a>
     <a href="how-it-works.html" onclick="trackClick('overlay_how')">How it works</a>
     <a href="https://wa.me/15865535504?text=Hi%2C%20I%27m%20interested%20in..." target="_blank" rel="noopener" onclick="trackClick('overlay_whatsapp')">WhatsApp</a>
+  </nav>
+  <div class="nav-overlay-cats-label">Shop by category</div>
+  <nav class="nav-overlay-links nav-overlay-cats">
+    <a href="shop.html?cat=Gifts%20For%20Her" onclick="trackClick('overlay_cat', {cat:'Gifts For Her'})">Gifts For Her</a>
+    <a href="shop.html?cat=Outerwear" onclick="trackClick('overlay_cat', {cat:'Outerwear'})">Outerwear</a>
+    <a href="shop.html?cat=Jacket" onclick="trackClick('overlay_cat', {cat:'Jackets'})">Jackets</a>
+    <a href="shop.html?cat=Vest" onclick="trackClick('overlay_cat', {cat:'Vests'})">Vests</a>
   </nav>
   <a class="nav-overlay-shopall" href="shop.html" onclick="trackClick('overlay_shop_all')">
     Shop All
