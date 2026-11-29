@@ -345,9 +345,32 @@
   .ask-title{ font-family:"Anton",sans-serif; font-size:19px; text-transform:uppercase; margin-bottom:8px; line-height:1.15; }
   .ask-body{ font-size:14px; color:var(--text-muted); }
   .ask-body b{ color:var(--text); font-weight:600; }
+
+  /* ---------- Live snowfall: a slow, subtle gold-tinted winter overlay for the homepage ---------- */
+  .snowfall{ position:fixed; inset:0; z-index:3; pointer-events:none; overflow:hidden; }
+  .snowflake{
+    position:absolute; top:-12px; border-radius:50%; will-change:transform;
+    background:radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,198,26,0.35) 55%, transparent 75%);
+    animation-name:snow-fall, snow-sway;
+    animation-timing-function:linear, ease-in-out;
+    animation-iteration-count:infinite, infinite;
+  }
+  @keyframes snow-fall{
+    from{ transform:translateY(-12px); }
+    to{ transform:translateY(112vh); }
+  }
+  @keyframes snow-sway{
+    0%, 100%{ margin-left:0; }
+    50%{ margin-left:26px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .snowfall{ display:none; }
+  }
 </style>
 </head>
 <body data-page="index">
+
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
 
 <nav class="site-nav">
   <div class="wrap">
@@ -684,6 +707,28 @@
   window.addEventListener("storage", function(e){ if (e.key === CART_KEY) updateCartBadge(); });
   updateCartBadge();
 
+  // ---------- Live snowfall: subtle, slow, gold-tinted — a quiet winter touch, not a blizzard ----------
+  (function initSnowfall(){
+    var layer = document.getElementById("snowfall");
+    if (!layer) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var count = window.innerWidth < 720 ? 14 : 24;
+    for (var i = 0; i < count; i++){
+      var flake = document.createElement("span");
+      flake.className = "snowflake";
+      var size = 3 + Math.random() * 5;
+      var fallDur = 14 + Math.random() * 14;
+      var swayDur = 4 + Math.random() * 4;
+      flake.style.left = (Math.random() * 100) + "vw";
+      flake.style.width = size + "px";
+      flake.style.height = size + "px";
+      flake.style.opacity = (0.25 + Math.random() * 0.35).toFixed(2);
+      flake.style.animationDuration = fallDur + "s, " + swayDur + "s";
+      // Negative delays start each flake mid-fall so the whole layer looks already in motion on load.
+      flake.style.animationDelay = (-(Math.random() * fallDur)) + "s, " + (-(Math.random() * swayDur)) + "s";
+      layer.appendChild(flake);
+    }
+  })();
 </script>
 </body>
 </html>
