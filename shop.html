@@ -532,13 +532,24 @@
     });
   }
 
+  // Progressive, word-by-word search: each typed word just has to appear SOMEWHERE in the
+  // product's brand/name/category/sku/sizes (in any order), instead of the whole typed phrase
+  // having to match as one exact substring. Each word also tolerates a trailing s either way
+  // ("purse" <-> "purses", "bag" <-> "bags") so plurals don't silently miss real matches.
+  function wordVariants(word){
+    const variants = new Set([word]);
+    if (word.length > 3 && word.endsWith("s")) variants.add(word.slice(0, -1));
+    else variants.add(word + "s");
+    return Array.from(variants);
+  }
+
   function visible(){
-    const q = searchTerm.trim().toLowerCase();
+    const words = searchTerm.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return ALL.filter(p => {
       if (activeCat !== "All" && !splitCategories(p.category).includes(activeCat)) return false;
-      if (!q) return true;
+      if (!words.length) return true;
       const hay = [p.brand, p.name, p.category, p.sku, (p.sizes || []).join(" ")].join(" ").toLowerCase();
-      return hay.includes(q);
+      return words.every(w => wordVariants(w).some(v => hay.includes(v)));
     });
   }
 
